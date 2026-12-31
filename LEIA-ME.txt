@@ -1,0 +1,137 @@
+L2BALANCER - VERSAO DESKTOP PARA WINDOWS
+VERSAO DO PROJETO: 1.7.0
+
+ESTA ETAPA DO DESENVOLVIMENTO
+- O importador foi reorganizado para selecionar varios ZIPs e/ou pastas pelo seletor nativo do Windows.
+- Pastas sao percorridas incluindo subpastas.
+- Arquivos ZIP encontrados dentro das pastas tambem sao inventariados.
+- O inventario pode acumular varias coletas e ser filtrado por texto.
+- A classificacao e inicial e baseada em extensao; nao afirma que um arquivo contenha formulas reais.
+- A leitura e local. Arquivos originais nao sao modificados nem enviados para a internet.
+- A comunicacao entre a interface e o Electron usa preload com contextIsolation e IPC restrito.
+- Limites defensivos: ZIP individual ate 512 MB e inventario ate 50.000 entradas por coleta.
+
+COMO GERAR O EXECUTAVEL WINDOWS
+1. Extraia a pasta do projeto.
+2. Instale Node.js LTS se ainda nao estiver instalado.
+3. Execute GERAR-EXE.bat.
+4. O empacotador criara os instaladores na pasta dist.
+
+ARQUIVOS PRINCIPAIS
+- index.html: interface do painel.
+- main.cjs: processo principal, seletor nativo e inventario de pastas/ZIPs.
+- preload.cjs: ponte IPC restrita entre a interface e o processo principal.
+- package.json: dependencias e configuracao do Electron Builder.
+
+LIMITACOES ATUAIS - NAO CONFUNDIR COM FUNCOES PRONTAS
+- Ainda nao existe login/autenticacao real de administradores.
+- Ainda nao existe banco central nem sincronizacao entre computadores.
+- Ainda nao existe atualizador automatico de versoes.
+- Ainda nao ha conexao com o servidor Lineage 2 ou banco de dados do jogo.
+- DAT ainda nao e decodificado; extensoes e nomes sao apenas triagem.
+- Classes, skills, danos, resistencias, bosses, enchant e augment ainda nao sao calculados a partir de dados reais.
+- Os paineis de balanceamento continuam demonstrativos e nao alteram o servidor.
+- O pack/emulador e sua versao ainda precisam ser identificados antes de desenvolver conectores especificos.
+
+IMPORTANTE
+Esta entrega e uma etapa de desenvolvimento do importador. Conforme solicitado, os testes integrados no Windows ficam para o final do desenvolvimento. A sintaxe dos arquivos JavaScript foi verificada durante a preparacao, mas o aplicativo nao foi aberto nem validado em execucao nesta etapa.
+
+
+VERSÃO 1.2.0 — IDENTIFICAÇÃO TÉCNICA POR EVIDÊNCIAS
+- Inspeciona conteúdo de arquivos textuais e pequenos (limite de 1 MB).
+- Detecta assinaturas básicas de executáveis, ELF e SQLite.
+- Procura referências a pacotes Java/L2J, componentes GameServer/LoginServer, XML/datapack e marcadores de dados Lineage 2.
+- Exibe evidências e nível de confiança sem afirmar uma família de servidor sem suporte.
+- Não executa arquivos, não altera originais e não extrai o ZIP para o disco.
+- Para DAT pequenos (até 1 MB), coleta tamanho e sequências de texto imprimível candidatas; isso não equivale a decodificar o formato.
+- Arquivos DAT proprietários continuam pendentes de identificação por formato/versão e decoder específico.
+
+
+VERSAO 1.3.0 — EXTRAÇÃO ESTRUTURADA DE DADOS TEXTUAIS
+- Analisa arquivos textuais compatíveis com XML/datapack e dumps em blocos *_begin.
+- Extrai registros candidatos de skills, NPCs e itens quando encontra identificadores estruturados.
+- Coleta atributos explícitos, incluindo ID, nome, nível e pares <set name=... val=...>.
+- Exibe os registros em tabela pesquisável, com origem, formato e indicação de confiança.
+- Mantém rastreabilidade por arquivo; não mistura registros de fontes diferentes.
+- A extração é conservadora: não inventa campos ausentes e não interpreta valores como fórmula de combate.
+- O conteúdo binário DAT ainda não é decodificado. Strings encontradas em DAT são apenas pistas; o decoder correto depende do formato e da versão.
+- Os dados extraídos ainda não são publicados nem aplicados ao servidor.
+
+TESTES
+Conforme solicitado, não foi feito teste funcional no Windows nesta etapa. Foi feita apenas verificação estática de sintaxe dos arquivos JavaScript; a bateria integrada ficará para o final.
+
+VERSAO 1.5.0 — CATALOGO INTERLUDE E DIAGNOSTICO DO MOTOR
+- Inclui catálogo de referência das 31 classes de terceira profissão do Interlude, com IDs de classe e arquétipo geral; não atribui stats fictícios.
+- Adiciona catálogo dos seis elementos: Fire, Water, Wind, Earth, Holy e Dark.
+- Prepara perfis de análise para Group PvP, Olympiad, X1, PvE comum, Raid Boss e Epic Boss.
+- Adiciona diagnóstico de prontidão com contagem de entidades importadas, registros de classes/skills/NPCs e atributos numéricos encontrados.
+- A tela informa explicitamente os requisitos ainda ausentes e bloqueia a apresentação de dano real enquanto pack, fontes e fórmulas não forem validados.
+- Substitui a lista parcial/fictícia de classes por catálogo completo de referência.
+- Mantém o banco local e a rastreabilidade das fontes da versão anterior.
+- O catálogo de classes é referência de identificação, não prova de que todas as classes estejam habilitadas no servidor do usuário.
+
+LIMITAÇÃO TÉCNICA IMPORTANTE
+Ainda não há cálculo real de dano, defesa, resistências, chance de skill, PvP/PvE nem recomendação de balanceamento. Isso depende de importar arquivos reais do SERVIDOR (não apenas cliente/patch) e identificar o pack/emulador e sua versão. Fórmulas genéricas seriam enganosas e não serão apresentadas como fórmulas Interlude reais.
+
+
+VERSÃO 1.6.0 — ANÁLISE ESTATÍSTICA DE COMBATE
+
+- Inclui módulo de análise de eventos de combate em JSON normalizado.
+- Calcula eventos, participantes, dano médio observado, taxa de acerto, críticos e K/D por classe/modo.
+- Gera alertas exploratórios somente quando há amostra mínima (30 eventos e 3 participantes por classe).
+- Salva análises no banco local e permite exportar cada análise em JSON.
+- O banco local cria até 10 cópias de backup rotativas antes de cada gravação.
+- Não aplica modificadores automaticamente e não presume fórmulas internas do Interlude.
+
+Formato de evento esperado:
+{
+  "timestamp": "2026-12-31T00:00:00Z",
+  "mode": "X1",
+  "attackerClass": "Duelist",
+  "defenderClass": "Titan",
+  "attackerId": "player-1",
+  "defenderId": "player-2",
+  "damage": 1250,
+  "outcome": "crit",
+  "element": "Fire",
+  "skillId": "1234"
+}
+
+Modos aceitos: Group PvP, Olympiad, X1, PvE comum, Raid Boss, Epic Boss.
+Outcomes aceitos: hit, miss, crit, kill, death. Elementos: Fire, Water, Wind, Earth, Holy, Dark.
+
+ATENÇÃO: estatísticas observacionais não controlam equipamento, buffs, nível, composição,
+duração ou seleção de alvos. Os alertas são hipóteses para investigação, não recomendações
+automáticas de nerf/buff. A fórmula real de dano só poderá ser implementada após identificar
+e validar a implementação do servidor e seus dados.
+
+
+VERSAO 1.7.0 — FILA DE BALANCEAMENTO E CATÁLOGOS FUNCIONAIS
+- Implementa criação de propostas de balanceamento por classe e modo, com justificativa obrigatória.
+- Parâmetros propostos: dano PvP/PvE, dano recebido, crítico, precisão, evasão e ataque/defesa para Fire, Water, Wind, Earth, Holy e Dark.
+- Valida classe, modo, parâmetros e faixa de multiplicadores (0% a 300%). Campo vazio significa que não foi proposta alteração.
+- Propostas ficam em rascunho e podem ser aprovadas/rejeitadas com histórico de decisão. Rejeição exige motivo.
+- Exporta somente propostas aprovadas para um pacote JSON de revisão; o pacote declara explicitamente que não pode ser aplicado sem validação do pack.
+- Catálogos de skills e NPCs passam a carregar os registros efetivamente extraídos, com busca, origem e sinalização de conflitos entre fontes.
+- Remove números fictícios de população/online e probabilidades demonstrativas de enchant/augment. Dados não importados aparecem como indisponíveis.
+- A base local continua com backups rotativos antes das gravações.
+- Testes automatizados Node.js: 12 testes aprovados nesta preparação (6 do motor de combate e 6 do fluxo de propostas).
+
+ETAPA 8 — ARQUITETURA DE COMPARTILHAMENTO E ATUALIZAÇÃO
+- A versão atual continua local. Não existe ainda sincronização multiadministrador, autenticação remota nem atualização automática publicada.
+- A arquitetura de implantação prevista mantém o Electron como casca Windows e move autenticação, banco compartilhado, histórico e permissões para API/serviço central HTTPS.
+- Atualizações do painel serão versionadas e assinadas; o atualizador do Electron só deve instalar artefatos com assinatura/manifesto verificados. Não baixar e executar código arbitrário.
+- O serviço central deve controlar papéis e permissões; a interface local não é uma barreira de segurança. Até isso existir, não considerar o aplicativo pronto para uso multiadministrador ou exposição em rede.
+
+ETAPA 9 — DISTRIBUIÇÃO WINDOWS
+- O projeto contém configuração Electron Builder para gerar instalador NSIS e versão portátil Windows.
+- Para gerar no Windows: execute GERAR-EXE.bat com Node.js LTS e internet disponível. O script instala dependências e executa o empacotamento.
+- Nesta sessão, a instalação de dependências no ambiente de preparação expirou por indisponibilidade/tempo de rede. Portanto, não foi gerado nem validado um .exe/instalador; esta entrega é o código-fonte ZIP.
+- Testes executados aqui validam módulos Node e sintaxe. Teste visual/funcional no Windows permanece para a etapa final solicitada.
+
+LIMITAÇÕES QUE PERMANECEM ABERTAS
+- Não há autenticação real; o texto “ADM” na interface não protege o aplicativo. Não distribuir para usuários comuns nem expor remotamente nesta fase.
+- Não há serviço central, sincronização multi-PC, autoatualizador ativo ou assinatura de releases configurada.
+- Não há integração com GameServer/banco do jogo nem aplicação de alterações.
+- As propostas percentuais são metadados de revisão e não correspondem a fórmula/parametrização garantida do Interlude.
+- O pack/emulador e a versão ainda precisam ser identificados. O cliente/patch enviado anteriormente não contém, por si só, a lógica completa do servidor.

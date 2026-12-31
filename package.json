@@ -1,0 +1,55 @@
+{
+  "name": "l2balancer",
+  "version": "1.7.0",
+  "description": "L2Balancer desktop — importação, análise estatística e revisão administrativa de balanceamento Interlude",
+  "main": "main.cjs",
+  "author": "Frevo",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "test": "node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.4.0"
+  },
+  "build": {
+    "appId": "br.frevo.l2balancer",
+    "productName": "L2Balancer",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "domain.cjs",
+      "combat-engine.cjs",
+      "balance-config.cjs",
+      "index.html",
+      "package.json",
+      "node_modules/jszip/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "L2Balancer-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "L2Balancer"
+    },
+    "portable": {
+      "artifactName": "L2Balancer-Portable-${version}.${ext}"
+    }
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  }
+}

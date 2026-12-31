@@ -1,0 +1,39 @@
+L2BALANCER 1.7.0 — GERAR EXECUTÁVEL WINDOWS PELO GITHUB
+
+IMPORTANTE: este pacote contém o código-fonte e a automação de compilação. Ele ainda NÃO contém o .exe. O GitHub Actions vai gerar os executáveis em uma máquina Windows.
+
+PASSO 1 — CRIAR REPOSITÓRIO
+1. Entre em https://github.com e faça login ou crie uma conta.
+2. Clique no botão + (canto superior direito) e escolha New repository.
+3. Nome: L2Balancer
+4. Marque Private.
+5. Clique em Create repository.
+
+PASSO 2 — ENVIAR OS ARQUIVOS DO PROJETO
+1. Abra o repositório recém-criado.
+2. Clique em Add file > Upload files.
+3. Extraia este ZIP no computador.
+4. Envie os arquivos e pastas que estão DENTRO da pasta l2gh, sem enviar uma pasta-pai chamada l2gh.
+5. IMPORTANTE: o workflow está em .github/workflows/build-windows.yml. Se o envio pelo navegador não mostrar a pasta .github, crie-a pelo próprio GitHub:
+   a. Add file > Create new file.
+   b. No campo do nome, digite .github/workflows/build-windows.yml
+   c. Cole o conteúdo do arquivo .github/workflows/build-windows.yml que veio neste pacote.
+   d. Clique em Commit changes.
+6. Na página de upload, clique em Commit changes para concluir o envio dos demais arquivos.
+
+PASSO 3 — EXECUTAR A COMPILAÇÃO
+1. No repositório, abra a aba Actions.
+2. Se aparecer a mensagem de ativação, clique para habilitar GitHub Actions.
+3. Na lista à esquerda, escolha Build L2Balancer for Windows.
+4. Clique em Run workflow e depois no botão verde Run workflow.
+5. Aguarde o processo terminar. Ele executa os testes e compila o instalador e a versão portátil.
+
+PASSO 4 — BAIXAR OS EXECUTÁVEIS
+1. Abra a execução que terminou com um visto verde.
+2. No final da página, procure Artifacts.
+3. Baixe L2Balancer-Windows-1.7.0.
+4. Extraia o ZIP do artefato. Dentro estarão os arquivos .exe gerados.
+
+Se a execução ficar vermelha, abra a etapa que falhou e copie o texto do erro. Não compartilhe tokens, senhas ou chaves privadas.
+
+O repositório pode permanecer privado. Não publique o código se não quiser.
